@@ -1,7 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-    
-app = FastAPI(title="Event Ticketing System", description="API for Event Ticketing System", version="1.0.0")
+
+app = FastAPI(
+    title="Event Ticketing System",
+    description="API for Event Ticketing System",
+    version="1.0.0",
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -11,7 +15,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health_check")
 def health_check():
     return {"status": "ok"}
-
