@@ -1,7 +1,6 @@
 import uuid
 
 import pytest
-
 from app.services.tokens import (
     create_token,
     parse_token,

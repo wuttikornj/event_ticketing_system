@@ -2,7 +2,6 @@ import uuid
 from datetime import timedelta
 
 import jwt
-
 from app.config import settings
 from app.core.security import (
     create_access_token,
