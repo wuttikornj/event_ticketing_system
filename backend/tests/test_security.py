@@ -36,12 +36,20 @@ def test_garbage_hash_returns_false_instead_of_crashing():
 
 def test_access_token_round_trip():
     organizer_id = uuid.uuid4()
-    token = create_access_token(organizer_id)
+    token, _ = create_access_token(organizer_id)
     assert decode_access_token(token) == organizer_id
 
 
+def test_expires_at_matches_the_token():
+    token, expires_at = create_access_token(uuid.uuid4())
+    payload = jwt.decode(
+        token, settings.secret_key, algorithms=[settings.jwt_algorithm]
+    )
+    assert payload["exp"] == int(expires_at.timestamp())
+
+
 def test_expired_token_is_rejected():
-    token = create_access_token(uuid.uuid4(), expires_delta=timedelta(seconds=-1))
+    token, _ = create_access_token(uuid.uuid4(), expires_delta=timedelta(seconds=-1))
     assert decode_access_token(token) is None
 
 

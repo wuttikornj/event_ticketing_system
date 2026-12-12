@@ -71,7 +71,7 @@ def test_rewriting_event_id_in_token_fails():
 def test_tampered_ticket_id_fails():
     event_id, ticket_id = make_ids()
     token = create_token(SECRET, event_id, ticket_id)
-    version, eid, tid, signature = token.split(".")
+    version, eid, _tid, signature = token.split(".")
     forged_token = create_token(SECRET, event_id, uuid.uuid4()).split(".")[1]
     assert (
         verify_token(SECRET, event_id, f"{version}.{eid}.{forged_token}.{signature}")

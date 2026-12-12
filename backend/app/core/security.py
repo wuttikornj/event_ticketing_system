@@ -25,13 +25,15 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def create_access_token(
     organizer_id: uuid.UUID, expires_delta: timedelta | None = None
-) -> str:
-    now = datetime.now(UTC)
-    expires = now + (
+) -> tuple[str, datetime]:
+    """Return (token, expires_at). expires_at is timezone-aware UTC."""
+    now = datetime.now(UTC).replace(microsecond=0)
+    expires_at = now + (
         expires_delta or timedelta(minutes=settings.access_token_expire_minutes)
     )
-    payload = {"sub": str(organizer_id), "iat": now, "exp": expires}
-    return jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)
+    payload = {"sub": str(organizer_id), "iat": now, "exp": expires_at}
+    token = jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)
+    return token, expires_at
 
 
 def decode_access_token(token: str) -> uuid.UUID | None:
